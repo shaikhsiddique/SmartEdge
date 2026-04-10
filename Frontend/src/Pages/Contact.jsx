@@ -64,7 +64,7 @@ function Contact() {
               <div className="h-9 w-9 rounded-full bg-[#1D79D3]/10 border border-[#1D79D3]/20 flex items-center justify-center">
                 <i className="ri-phone-line text-[#1D79D3]"></i>
               </div>
-              <span>+91 00000 00000</span>
+              <span>+91 7498811073</span>
             </div>
             <div className="flex items-center gap-3 text-gray-400 text-sm">
               <div className="h-9 w-9 rounded-full bg-[#1D79D3]/10 border border-[#1D79D3]/20 flex items-center justify-center">
