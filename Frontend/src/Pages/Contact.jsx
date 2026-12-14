@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react'
+
+import React, { useEffect, useRef, useState } from 'react'
 import Navbar from '../Components/Navbar'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
@@ -8,6 +9,13 @@ gsap.registerPlugin(ScrollTrigger)
 function Contact() {
   const leftRef = useRef(null)
   const rightRef = useRef(null)
+
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+  })
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -30,6 +38,32 @@ function Contact() {
 
     return () => ctx.revert()
   }, [])
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    })
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+
+    const whatsappMessage = `
+Hello! I have a new website inquiry.
+
+Name: ${formData.name}
+Email: ${formData.email}
+Contact Number: ${formData.phone}
+
+Message:
+${formData.message}
+    `.trim()
+
+    const whatsappURL = `https://wa.me/917498811073?text=${encodeURIComponent(whatsappMessage)}`
+
+    window.open(whatsappURL, '_blank', 'noopener,noreferrer')
+  }
 
   return (
     <div className='min-h-screen w-screen bg-black'>
@@ -60,12 +94,14 @@ function Contact() {
               </div>
               <span>smartedge@gmail.com</span>
             </div>
+
             <div className="flex items-center gap-3 text-gray-400 text-sm">
               <div className="h-9 w-9 rounded-full bg-[#1D79D3]/10 border border-[#1D79D3]/20 flex items-center justify-center">
                 <i className="ri-phone-line text-[#1D79D3]"></i>
               </div>
               <span>+91 7498811073</span>
             </div>
+
             <div className="flex items-center gap-3 text-gray-400 text-sm">
               <div className="h-9 w-9 rounded-full bg-[#1D79D3]/10 border border-[#1D79D3]/20 flex items-center justify-center">
                 <i className="ri-map-pin-line text-[#1D79D3]"></i>
@@ -81,38 +117,56 @@ function Contact() {
             Send a Message
           </h3>
 
-          <div className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+
             <input
               type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
               placeholder="Your Name"
+              required
               className="bg-black border border-white/10 rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-[#1D79D3] transition w-full"
             />
 
             <input
               type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
               placeholder="Email Address"
+              required
               className="bg-black border border-white/10 rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-[#1D79D3] transition w-full"
             />
 
             <input
               type="tel"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
               placeholder="Contact Number"
+              required
               className="bg-black border border-white/10 rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-[#1D79D3] transition w-full"
             />
 
             <textarea
               rows="4"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
               placeholder="Your Message"
+              required
               className="bg-black border border-white/10 rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-[#1D79D3] transition resize-none w-full"
             ></textarea>
 
             <button
-              type="button"
+              type="submit"
               className="mt-2 bg-[#1D79D3] hover:bg-[#1763ad] transition rounded-lg py-3 text-sm font-medium text-white shadow-lg shadow-[#1D79D3]/30 w-full"
             >
-              Send Message
+              Send Message <i className="ri-whatsapp-line ml-1"></i>
             </button>
-          </div>
+
+          </form>
         </div>
 
       </div>
